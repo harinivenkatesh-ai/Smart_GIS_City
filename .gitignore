@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Python caches / bytecode (note: __pycache__, not **pycache**)
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Test and tooling caches
+.pytest_cache/
+.cache/
+
+# Logs (benchmark_run.log, server logs, QA traces)
+*.log
+
+# Environment files that could hold secrets.
+# frontend/.env.example is intentionally NOT ignored -- it documents
+# VITE_API_BASE_URL and contains no value.
+.env
+.env.local
+.env.production
+
+# Virtual environments
+.venv/
+venv/

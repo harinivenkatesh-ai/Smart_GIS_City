@@ -1,0 +1,14 @@
+# Backend dependencies (Phase 3A).
+#
+# The DSA core package `giscore` has NO third-party dependencies and must keep
+# none.  Everything below is only needed to serve HTTP.
+#
+#   pip install -r requirements.txt
+#
+# Note: installed packages do not survive a fresh sandbox, so re-run this
+# command in every new environment before starting the server.
+Django==6.1.1
+
+# Production WSGI server. Not needed for `manage.py runserver`, but required by
+# any real deployment (Render/Heroku/etc): the start command runs gunicorn.
+gunicorn==23.0.0

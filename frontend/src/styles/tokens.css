@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Design tokens — one place for the whole look of the application.
+   Light, professional, clean: a research/demo tool that is easy to read in
+   daylight. No dark backgrounds — just crisp surfaces, borders, and one
+   accent colour.
+   ========================================================================== */
+
+:root {
+  /* ---- surfaces ------------------------------------------------------ */
+  --bg-base: #f0f4f8;
+  --bg-deep: #e8edf3;
+  --surface-1: rgba(255, 255, 255, 0.75);
+  --surface-2: rgba(255, 255, 255, 0.92);
+  --surface-3: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-raised: #f8fafc;
+
+  /* ---- borders ------------------------------------------------------- */
+  --border-subtle: rgba(100, 116, 139, 0.14);
+  --border: rgba(100, 116, 139, 0.22);
+  --border-strong: rgba(100, 116, 139, 0.38);
+
+  /* ---- text ---------------------------------------------------------- */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+
+  /* ---- accent + semantics -------------------------------------------- */
+  --accent: #0891b2;
+  --accent-soft: rgba(8, 145, 178, 0.10);
+  --accent-border: rgba(8, 145, 178, 0.35);
+  --accent-text: #0e7490;
+
+  --quadtree: #0284c7;      /* Quad Tree identity colour */
+  --rtree: #7c3aed;         /* R-Tree identity colour   */
+  --linear: #ea580c;        /* Linear Scan              */
+  --oned: #64748b;          /* 1-D baseline             */
+
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+
+  /* DSA visualisation semantics (used by the canvas + trace panel) */
+  --visited: rgba(2, 132, 199, 0.14);
+  --visited-line: rgba(2, 132, 199, 0.55);
+  --pruned: rgba(100, 116, 139, 0.07);
+  --pruned-line: rgba(100, 116, 139, 0.25);
+  --result: #059669;
+  --candidate: #d97706;
+
+  /* ---- geometry ------------------------------------------------------ */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* ---- type ---------------------------------------------------------- */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  --text-xs: 11px;
+  --text-sm: 12.5px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+
+  /* ---- effects ------------------------------------------------------- */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.10);
+  --shadow-lg: 0 12px 36px rgba(15, 23, 42, 0.13);
+  --transition: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- layout -------------------------------------------------------- */
+  --header-height: 60px;
+  --max-width: 1560px;
+}

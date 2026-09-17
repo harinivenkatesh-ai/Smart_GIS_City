@@ -1,0 +1,851 @@
+/*
+ * Phase E page + chart styles.
+ *
+ * ISOLATION RULES
+ *   - `explorer.css` is NOT modified: the Explorer was validated in Phase D and
+ *     its layout must not be able to change while Phase E pages are built.
+ *   - Every selector here is prefixed (.chart-*) so it cannot collide with the
+ *     Explorer's classes.
+ *   - No framework, no theme system, no new tokens: this file only consumes the
+ *     existing design tokens from tokens.css.
+ *   - Charts are static by construction, so they are inherently
+ *     prefers-reduced-motion compliant; there is nothing to disable.
+ */
+
+/* ------------------------------------------------------------------ charts -- */
+
+.chart {
+  margin: 0;
+  display: block;
+}
+
+.chart__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+  margin-bottom: var(--space-2, 8px);
+}
+
+.chart__title {
+  font-size: var(--text-sm, 13px);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chart__note {
+  font-size: var(--text-xs, 11px);
+  color: var(--text-faint);
+}
+
+/* viewBox drives the geometry; CSS drives the width. No ResizeObserver needed. */
+.chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.chart__grid {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+}
+
+.chart__axis {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.chart__tick {
+  font-size: 10px;
+  fill: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__axis-label {
+  font-size: 11px;
+  fill: var(--text-secondary);
+}
+
+.chart__line {
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart__dot {
+  stroke: var(--surface-solid);
+  stroke-width: 1;
+}
+
+.chart__series-label {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.chart__bar {
+  rx: 2;
+}
+
+.chart__bar-value {
+  font-size: 9px;
+  fill: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__legend {
+  margin-top: var(--space-2, 8px);
+}
+
+.chart__legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1, 4px) var(--space-4, 16px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs, 11px);
+  color: var(--text-secondary);
+}
+
+.chart__legend-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+  flex: none;
+}
+
+/* Narrow screens: give the plot more relative height so labels do not collide. */
+@media (max-width: 640px) {
+  .chart__svg {
+    min-height: 220px;
+  }
+
+  .chart__bar-value {
+    font-size: 8px;
+  }
+}
+
+/* --------------------------------------------------- /compare page (E2) --- */
+/* All selectors are .cmp-* prefixed so they cannot touch the Explorer's layout. */
+
+.cmp-header {
+  margin-bottom: var(--space-5, 20px);
+}
+
+.cmp-lede {
+  max-width: 78ch;
+  margin: var(--space-2, 8px) 0 0;
+}
+
+.cmp-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: var(--space-4, 16px);
+  align-items: start;
+}
+
+.cmp-layout__side,
+.cmp-layout__main {
+  display: grid;
+  /* minmax(0, 1fr), NOT a bare 1fr: a grid item's automatic minimum size is
+     its min-content width, so a wide table or canvas inside a card would
+     otherwise hold the column open and push the page into horizontal scroll
+     whenever the viewport shrank. The floor of 0 lets the column close, and
+     the card's own scroll container (.cmp-table-wrap) takes the slack. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4, 16px);
+  min-width: 0;
+}
+
+/* The cards are grid items, so they inherit that same automatic minimum.
+   0 lets them shrink with the column instead of pinning to their content. */
+.cmp-layout__side > *,
+.cmp-layout__main > * {
+  min-width: 0;
+}
+
+.cmp-form {
+  display: grid;
+  gap: var(--space-3, 12px);
+}
+
+.cmp-verdict {
+  display: grid;
+  gap: var(--space-2, 8px);
+}
+
+.cmp-verdict__body {
+  margin: 0;
+  font-size: var(--text-sm, 13px);
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.cmp-table-wrap {
+  overflow-x: auto;
+}
+
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm, 13px);
+}
+
+.cmp-table th,
+.cmp-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.cmp-table thead th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: var(--text-xs, 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cmp-table tbody th {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cmp-table tbody tr.is-stale td,
+.cmp-table tbody tr.is-stale th {
+  opacity: 0.55;
+}
+
+/* Elapsed sits apart: it is the one column that is not reproducible. */
+.cmp-table__timing {
+  border-left: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.cmp-cell-note {
+  display: block;
+  font-size: var(--text-xs, 11px);
+  color: var(--text-faint);
+}
+
+.cmp-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 8px;
+  vertical-align: middle;
+  flex: none;
+}
+
+.cmp-notes {
+  display: grid;
+  gap: var(--space-2, 8px);
+  margin-top: var(--space-3, 12px);
+}
+
+.cmp-note {
+  margin: 0;
+  font-size: var(--text-xs, 11px);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.cmp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3, 12px);
+}
+
+.cmp-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius, 10px);
+  padding: var(--space-3, 12px);
+  background: var(--surface-1);
+}
+
+.cmp-card__head {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-2, 8px);
+}
+
+.cmp-card__title {
+  margin: 0;
+  font-size: var(--text-sm, 13px);
+  font-weight: 600;
+}
+
+.cmp-card__summary {
+  margin: 0 0 var(--space-2, 8px);
+  font-size: var(--text-xs, 11px);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.cmp-card__list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--text-xs, 11px);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.cmp-card__observed {
+  margin: var(--space-2, 8px) 0 0;
+  font-size: var(--text-xs, 11px);
+  color: var(--text-faint);
+}
+
+.cmp-footnote {
+  margin: 0;
+  font-size: var(--text-xs, 11px);
+  color: var(--text-faint);
+  line-height: 1.6;
+}
+
+@media (max-width: 1000px) {
+  .cmp-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cmp-thesis {
+  margin: var(--space-3, 12px) 0 0;
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-left: 3px solid var(--accent, #22d3ee);
+  background: var(--surface-1);
+  border-radius: var(--radius, 10px);
+  font-size: var(--text-sm, 13px);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 92ch;
+}
+
+.cmp-row {
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+}
+
+.cmp-row--between {
+  justify-content: space-between;
+}
+
+.cmp-label {
+  font-size: var(--text-xs, 11px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cmp-method {
+  margin: 0;
+  font-size: var(--text-xs, 11px);
+  color: var(--text-faint);
+  line-height: 1.6;
+}
+
+.cmp-verdict__errors {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--text-xs, 11px);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------- results */
+
+.cmp-results {
+  display: grid;
+  gap: var(--space-4, 16px);
+}
+
+.cmp-results__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  margin-bottom: var(--space-2, 8px);
+}
+
+.cmp-results__block {
+  margin-bottom: var(--space-3, 12px);
+}
+
+.cmp-result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.cmp-result {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: var(--space-2, 8px);
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-size: var(--text-xs, 12px);
+}
+
+.cmp-result__rank {
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.cmp-result__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cmp-result__name {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.cmp-result__meta {
+  font-size: var(--text-xs, 11px);
+  color: var(--text-muted);
+}
+
+.cmp-result__dist,
+.cmp-result__id {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.cmp-confirm {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.cmp-confirm__row {
+  display: grid;
+  grid-template-columns: 10px minmax(96px, 150px) 14px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-2, 8px);
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-size: var(--text-xs, 11px);
+}
+
+.cmp-confirm__row--missing {
+  background: var(--surface-1);
+  border: 1px dashed var(--border-subtle);
+}
+
+.cmp-confirm__label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cmp-confirm__mark {
+  color: var(--text-secondary);
+  font-weight: 700;
+  text-align: center;
+}
+
+.cmp-confirm__ids {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.cmp-confirm__count {
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.cmp-cell-value {
+  /* The primary value of a cell, kept separate from its sub-note so it can be
+     read (and asserted on) without picking up the note text. */
+  display: block;
+}
+
+.cmp-table__ids {
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 760px) {
+  /* A seven-column table is unreadable at 390px, so each row becomes its own
+     card and the header row is replaced by per-cell labels. Nothing is hidden:
+     every number is still on the page. */
+  .cmp-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .cmp-table,
+  .cmp-table tbody,
+  .cmp-table tr,
+  .cmp-table th,
+  .cmp-table td {
+    display: block;
+    width: auto;
+  }
+
+  .cmp-table tr {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius, 10px);
+    padding: var(--space-2, 8px);
+    margin-bottom: var(--space-3, 12px);
+  }
+
+  .cmp-table tbody th {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+  }
+
+  .cmp-table td {
+    border-bottom: none;
+    padding: 4px 0;
+    white-space: normal;
+  }
+
+  .cmp-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--text-xs, 11px);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .cmp-table__ids {
+    max-width: none;
+  }
+
+  .cmp-table__timing {
+    border-left: none;
+  }
+
+  .cmp-result,
+  .cmp-confirm__row {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .cmp-result__dist,
+  .cmp-result__id,
+  .cmp-confirm__ids,
+  .cmp-confirm__count {
+    grid-column: 2;
+  }
+}
+
+/* The confirmation mark: the SYMBOL carries the meaning, the colour only
+   reinforces it, so the distinction survives greyscale and screen readers. */
+.cmp-confirm__mark--same {
+  color: var(--success, #34d399);
+}
+
+.cmp-confirm__mark--set {
+  color: var(--warning, #fbbf24);
+}
+
+.cmp-confirm__mark--differs {
+  color: var(--danger, #f87171);
+}
+
+/* ==========================================================================
+   /benchmarks, /algorithms, /about  (Phase E final pages)
+   All selectors are .bm-*, .alg-*, .abt-* so nothing here can touch the
+   Explorer's layout.
+   ========================================================================== */
+
+.bm-header,
+.alg-header,
+.abt-header {
+  margin-bottom: var(--space-5, 20px);
+}
+
+.bm-lede,
+.alg-lede,
+.abt-lede {
+  max-width: 84ch;
+  margin: var(--space-2, 8px) 0 0;
+}
+
+.bm-callout,
+.alg-callout {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3, 12px);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  margin-bottom: var(--space-4, 16px);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent, #22d3ee);
+  border-radius: var(--radius, 10px);
+  background: var(--surface-1);
+  font-size: var(--text-sm, 13px);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.bm-callout > span,
+.alg-callout > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bm-facts,
+.abt-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3, 12px);
+  margin: 0;
+}
+
+.bm-facts > div,
+.abt-facts > div {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius, 10px);
+  padding: 8px 10px;
+  background: var(--surface-2);
+  min-width: 0;
+}
+
+.bm-facts dt,
+.abt-facts dt {
+  font-size: var(--text-xs, 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.bm-facts dd,
+.abt-facts dd {
+  margin: 0;
+  font-size: var(--text-sm, 13px);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.bm-note,
+.alg-source,
+.abt-para {
+  margin: var(--space-3, 12px) 0 0;
+  font-size: var(--text-xs, 12px);
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 92ch;
+}
+
+.abt-para {
+  font-size: var(--text-sm, 13px);
+  color: var(--text-secondary);
+}
+
+.bm-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-xs, 11px);
+  color: var(--text-muted);
+}
+
+.bm-select--inline {
+  margin: var(--space-3, 12px) 0 var(--space-2, 8px);
+}
+
+.bm-select .input {
+  width: auto;
+  min-width: 120px;
+  padding: 4px 8px;
+}
+
+.bm-subtitle,
+.alg-subtitle,
+.abt-subtitle {
+  margin: var(--space-5, 20px) 0 var(--space-2, 8px);
+  font-size: var(--text-sm, 13px);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.bm-table-wrap,
+.alg-table-wrap {
+  overflow-x: auto;
+}
+
+.bm-table,
+.alg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-xs, 12px);
+}
+
+.bm-table th,
+.bm-table td,
+.alg-table th,
+.alg-table td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.bm-table thead th,
+.alg-table thead th {
+  color: var(--text-muted);
+  font-size: var(--text-xs, 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bm-table tbody th,
+.alg-table tbody th {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.alg-table .alg-note-cell {
+  white-space: normal;
+  color: var(--text-muted);
+  min-width: 22ch;
+}
+
+.bm-list,
+.alg-list,
+.abt-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: var(--text-sm, 13px);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.alg-list--caveat {
+  color: var(--text-muted);
+}
+
+.alg-oneline {
+  margin: 0 0 var(--space-2, 8px);
+  font-size: var(--text-sm, 13px);
+  color: var(--text-primary);
+  max-width: 92ch;
+  line-height: 1.6;
+}
+
+.alg-role {
+  margin: 0;
+  font-size: var(--text-xs, 12px);
+  color: var(--text-muted);
+}
+
+.alg-claims {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3, 12px);
+}
+
+.alg-claims > div {
+  border-left: 3px solid var(--danger, #f87171);
+  padding-left: var(--space-3, 12px);
+}
+
+.alg-claims dt {
+  font-size: var(--text-sm, 13px);
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.alg-claims dd {
+  margin: 0;
+  font-size: var(--text-xs, 12px);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.abt-flow {
+  margin: var(--space-3, 12px) 0;
+  padding: 10px 12px;
+  border-radius: var(--radius, 10px);
+  background: var(--surface-2);
+  font-size: var(--text-xs, 12px);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.abt-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.abt-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: var(--text-xs, 11px);
+}
+
+/* The chart data tables are visually hidden (screen readers only) but a real
+   <table> ignores width:1px because its min-content width wins. table-layout:
+   fixed makes the declared 1px win, so an off-screen a11y table can never push
+   the page into horizontal scroll. The table and its content are untouched. */
+table.sr-only,
+.chart table.sr-only {
+  table-layout: fixed;
+  width: 1px;
+  max-width: 1px;
+  overflow: hidden;
+}
+
+/* The callout badge must not be compressed into an ellipsis by the flex row. */
+.bm-callout .badge,
+.alg-callout .badge {
+  flex: none;
+}
+
+/* Long unbreakable tokens (file paths, O(...) expressions) must wrap instead of
+   pushing the page wide on a phone. */
+.bm-note,
+.bm-list,
+.bm-facts dd,
+.alg-list,
+.alg-oneline,
+.alg-claims dt,
+.alg-claims dd,
+.alg-source,
+.abt-list,
+.abt-para,
+.abt-facts dd,
+.abt-flow {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}

@@ -1,0 +1,8 @@
+{
+  "pairs_measured": 5000,
+  "max_relative_error": 0.0023388125600487483,
+  "mean_relative_error": 0.0011108988868285213,
+  "max_relative_error_percent": 0.23388125600487483,
+  "mean_relative_error_percent": 0.11108988868285213,
+  "note": "Measured over random pairs inside the Chennai bounding box (lat 12.80-13.35, lon 80.00-80.40), up to ~60 km apart."
+}

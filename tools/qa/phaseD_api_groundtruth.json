@@ -1,0 +1,259 @@
+{
+  "qt_nodes": 1661,
+  "rt_nodes": 421,
+  "qt_depths": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "rt_levels": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "qt_by_depth": {
+    "0": 1,
+    "1": 4,
+    "2": 16,
+    "3": 28,
+    "4": 80,
+    "5": 208,
+    "6": 416,
+    "7": 648,
+    "8": 216,
+    "9": 44
+  },
+  "rt_by_level": {
+    "0": 1,
+    "1": 2,
+    "2": 9,
+    "3": 58,
+    "4": 351
+  },
+  "knn_signatures": {
+    "quadtree": [
+      [
+        "HOS001",
+        0.485011
+      ],
+      [
+        "GEN00045",
+        0.971314
+      ],
+      [
+        "GEN00712",
+        1.198068
+      ],
+      [
+        "GEN01388",
+        1.24356
+      ],
+      [
+        "GEN00715",
+        1.403162
+      ]
+    ],
+    "rtree": [
+      [
+        "HOS001",
+        0.485011
+      ],
+      [
+        "GEN00045",
+        0.971314
+      ],
+      [
+        "GEN00712",
+        1.198068
+      ],
+      [
+        "GEN01388",
+        1.24356
+      ],
+      [
+        "GEN00715",
+        1.403162
+      ]
+    ],
+    "linear": [
+      [
+        "HOS001",
+        0.485011
+      ],
+      [
+        "GEN00045",
+        0.971314
+      ],
+      [
+        "GEN00712",
+        1.198068
+      ],
+      [
+        "GEN01388",
+        1.24356
+      ],
+      [
+        "GEN00715",
+        1.403162
+      ]
+    ],
+    "oned": [
+      [
+        "HOS001",
+        0.485011
+      ],
+      [
+        "GEN00045",
+        0.971314
+      ],
+      [
+        "GEN00712",
+        1.198068
+      ],
+      [
+        "GEN01388",
+        1.24356
+      ],
+      [
+        "GEN00715",
+        1.403162
+      ]
+    ]
+  },
+  "knn_metrics": {
+    "quadtree": {
+      "elapsed_ms": 0.1442,
+      "points_examined": 57,
+      "nodes_visited": 63,
+      "nodes_pruned": 49,
+      "pruning_ratio": 0.4375
+    },
+    "rtree": {
+      "elapsed_ms": 0.242,
+      "points_examined": 93,
+      "nodes_visited": 32,
+      "nodes_pruned": 66,
+      "pruning_ratio": 0.6735
+    },
+    "linear": {
+      "elapsed_ms": 0.3239,
+      "points_examined": 2000,
+      "nodes_visited": 0,
+      "nodes_pruned": 0,
+      "pruning_ratio": null
+    },
+    "oned": {
+      "elapsed_ms": 0.1568,
+      "points_examined": 716,
+      "nodes_visited": 0,
+      "nodes_pruned": 0,
+      "pruning_ratio": null
+    }
+  },
+  "quad_stats": {
+    "structure": "QuadTree",
+    "size": 2000,
+    "rejected": 0,
+    "capacity": 4,
+    "max_depth": 20,
+    "nodes": 1661,
+    "leaves": 1246,
+    "height": 10,
+    "max_depth_reached": 9,
+    "avg_leaf_fill": 1.61
+  },
+  "rtree_stats": {
+    "structure": "RTree",
+    "size": 2000,
+    "max_entries": 8,
+    "min_entries": 4,
+    "nodes": 421,
+    "leaves": 351,
+    "height": 5,
+    "splits": 416,
+    "root_splits": 4,
+    "avg_leaf_fill": 5.7,
+    "overlap_area_km2": 1210.169
+  },
+  "range_metrics": {
+    "quadtree": {
+      "elapsed_ms": 1.4549,
+      "points_examined": 880,
+      "nodes_visited": 683,
+      "nodes_pruned": 54,
+      "pruning_ratio": 0.0733
+    },
+    "rtree": {
+      "elapsed_ms": 0.8086,
+      "points_examined": 985,
+      "nodes_visited": 222,
+      "nodes_pruned": 75,
+      "pruning_ratio": 0.2525
+    }
+  },
+  "passed": [
+    "QuadTree node carries every required field",
+    "Every QuadTree node has all fields",
+    "RTree node carries every required field",
+    "Every RTree node has all fields",
+    "All node rectangles are well formed (max >= min)",
+    "Quad Tree and R-Tree depth ranges are NOT assumed identical",
+    "QuadTree parent ids all resolve",
+    "RTree parent ids all resolve",
+    "QuadTree has exactly one root",
+    "RTree has exactly one root",
+    "RTree leaf nodes expose their POI ids",
+    "RTree internal node children all resolve",
+    "Quad Tree siblings partition space (0 sibling overlaps)",
+    "R-Tree sibling MBRs overlap (object grouping, not a partition)",
+    "All four indexes return the same number of results",
+    "All four indexes return IDENTICAL ordered kNN results",
+    "  quadtree: distances non-decreasing",
+    "  rtree: distances non-decreasing",
+    "  linear: distances non-decreasing",
+    "  oned: distances non-decreasing",
+    "Range query: QuadTree and RTree return the same result SET",
+    "quadtree/knn: trace present",
+    "quadtree/knn: every VISITED id is a real quadtree node",
+    "quadtree/knn: every PRUNED id is a real quadtree node",
+    "quadtree/knn: visited INTERSECT pruned is EMPTY",
+    "rtree/knn: trace present",
+    "rtree/knn: every VISITED id is a real rtree node",
+    "rtree/knn: every PRUNED id is a real rtree node",
+    "rtree/knn: visited INTERSECT pruned is EMPTY",
+    "quadtree/range: trace present",
+    "quadtree/range: every VISITED id is a real quadtree node",
+    "quadtree/range: every PRUNED id is a real quadtree node",
+    "quadtree/range: visited INTERSECT pruned is EMPTY",
+    "rtree/range: trace present",
+    "rtree/range: every VISITED id is a real rtree node",
+    "rtree/range: every PRUNED id is a real rtree node",
+    "rtree/range: visited INTERSECT pruned is EMPTY",
+    "Quad Tree trace ids never leak into the R-Tree id space and vice versa",
+    "quadtree/knn: trace.nodes_visited == len(visited_nodes)",
+    "rtree/knn: trace.nodes_visited == len(visited_nodes)",
+    "quadtree/range: truncated trace discloses truncation and caps the list",
+    "rtree/range: trace.nodes_visited == len(visited_nodes)",
+    "QuadTree `leaf` means exactly 'has no children' (is_leaf semantics)",
+    "QuadTree `leaf` is a real boolean on every node",
+    "QuadTree sum of `points` over leaves == dataset size (point_count semantics)",
+    "QuadTree `points` is a non-negative int on every node",
+    "RTree `leaf` means exactly 'has no children' (is_leaf semantics)",
+    "RTree `leaf` is a real boolean on every node",
+    "RTree sum of `entries` over leaves == dataset size (entry_count semantics)",
+    "RTree internal `entries` == len(children) (entry_count semantics)",
+    "RTree leaf `entries` == len(poi_ids)",
+    "RTree reports a non-zero measured overlap area (MBR overlap is real)",
+    "RTree keeps M = 8 and min fill 4"
+  ],
+  "failed": []
+}

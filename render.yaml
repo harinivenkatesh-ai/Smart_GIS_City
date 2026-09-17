@@ -1,0 +1,59 @@
+# Render Blueprint — Smart City GIS (Django API + React static site)
+#
+# Two services, no database (the spatial indexes live in memory and are rebuilt
+# from the validated dataset at process start), no auth, no new infrastructure.
+#
+# Values marked `sync: false` are NOT in the repository: Render asks for them
+# when the blueprint is created. They are the only things you must supply.
+#
+#   DJANGO_ALLOWED_HOSTS   = smart-city-gis-api.onrender.com
+#   CORS_ALLOWED_ORIGINS   = https://smart-city-gis-web.onrender.com
+#   VITE_API_BASE_URL      = https://smart-city-gis-api.onrender.com
+#
+# (If Render assigns different names, use those and redeploy the static site.)
+
+services:
+  # ---------------------------------------------------------------- API ----
+  - type: web
+    name: smart-city-gis-api
+    runtime: python
+    region: singapore              # closest Render region to Chennai
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.0"
+      - key: GISCORE_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true        # stateless service: no sessions, no database
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false                # <- you supply: smart-city-gis-api.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false                # <- you supply: https://smart-city-gis-web.onrender.com
+      - key: CORS_ALLOWED_ORIGIN_SUFFIXES
+        value: ""                  # clears the sandbox .e2b.app default
+      - key: GISCORE_DATASET
+        value: demo                # or "curated" for real places only
+
+  # ----------------------------------------------------------- frontend ----
+  - type: web
+    name: smart-city-gis-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    # Client-side routes (/explorer, /compare, /benchmarks, /algorithms, /about)
+    # would 404 on refresh without this rewrite.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_BASE_URL
+        sync: false                # <- you supply: https://smart-city-gis-api.onrender.com
